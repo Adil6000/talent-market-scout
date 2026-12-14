@@ -1,0 +1,55 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "Bangalore's data analyst market shows strong demand with 50 active postings, a modest salary disclosure rate, and a clear skill focus on data analytics and reporting. Top employers are spread across tech and analytics firms, with a modest concentration among the leading six.",
+  "hiring_outlook": "Favourable",
+  "hiring_outlook_reason": "50 relevant postings indicate robust demand for data analysts in Bangalore.",
+  "insights": [
+    {
+      "title": "Strong Demand",
+      "detail": "All 50 fetched postings are relevant, reflecting a high volume of open data analyst roles in Bangalore.",
+      "confidence": "High",
+      "evidence_count": 50
+    },
+    {
+      "title": "Compensation Landscape",
+      "detail": "Only 4 salaries disclosed (8% of postings); median annual pay is INR 1,525,000, with the interquartile range INR 812,500–1,862,500.",
+      "confidence": "Low",
+      "evidence_count": 4
+    },
+    {
+      "title": "Core Skill Set",
+      "detail": "Data Analytics appears in 23 postings (46%); Reporting and AI each appear in 3 postings, while Business Intelligence and Finance appear in 2 each.",
+      "confidence": "High",
+      "evidence_count": 50
+    },
+    {
+      "title": "Employer Concentration",
+      "detail": "The top six employers (Eurofins GSC IT DC, Smiths Detection, Target, Cisco, Euromonitor, India’s first online school) account for 12 of the 50 postings (24%).",
+      "confidence": "Medium",
+      "evidence_count": 12
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "INR 812,500 – 1,862,500 per annum",
+    "top_skills_to_lead_with": [
+      "Data Analytics",
+      "Reporting",
+      "AI",
+      "Business Intelligence",
+      "Finance",
+      "Power BI"
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_analyzed": 50,
+    "retries_used": 0,
+    "assumptions": [
+      "Skill frequencies are based on explicit mentions in job descriptions.",
+      "Compensation insight limited by low disclosure rate."
+    ]
+  }
+}

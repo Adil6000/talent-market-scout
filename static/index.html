@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalentScout — Market Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #F4F4F2;
+            --well: #EAE9E5;
+            --card: #FFFFFF;
+            --ink: #161616;
+            --ink-soft: #42423F;
+            --muted: #7C7B76;
+            --coral: #DE6443;
+            --coral-glow: rgba(222, 100, 67, 0.32);
+            --green-bg: #E7F4EC;
+            --green-ink: #17603B;
+            --amber-bg: #FBF2DE;
+            --amber-ink: #925B0B;
+            --red-bg: #FCECE8;
+            --red-ink: #A82B1D;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(222, 100, 67, 0.09), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(22, 22, 22, 0.05), transparent 32%),
+                var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            font-variant-numeric: tabular-nums;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .topbar {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 24px 32px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(222, 100, 67, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #FFFFFF;
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 6px 16px var(--coral-glow);
+        }
+
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink-soft);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Main Bento Grid */
+        .layout {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 16px 32px 56px;
+            display: grid;
+            grid-template-columns: 390px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 16px 20px 48px;
+            }
+
+            .topbar {
+                padding: 20px 20px 8px;
+            }
+        }
+
+        /* Tactile Bento Surfaces */
+        .well {
+            background: rgba(234, 233, 229, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 26px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 22px;
+            padding: 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 24px rgba(22, 22, 22, 0.03);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 4px;
+            color: var(--ink);
+        }
+
+        .card-sub {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        /* Frosted Glass Preset Dock */
+        .preset-dock {
+            display: flex;
+            gap: 6px;
+            background: rgba(234, 233, 229, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 5px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .preset-btn {
+            flex: 1;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-soft);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover,
+        .preset-btn.active {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-color: rgba(255, 255, 255, 0.95);
+            color: var(--ink);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Clean Rounded Inputs */
+        .field {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+            padding-left: 4px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid transparent;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            background: var(--bg);
+            color: var(--ink);
+            transition: all 0.16s ease;
+        }
+
+        input::placeholder {
+            color: #A09F9A;
+            font-weight: 400;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            background: var(--card);
+            border-color: var(--ink);
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Translucent Glassmorphism Primary Pill Button */
+        .btn-glass-wrap {
+            position: relative;
+            margin-top: 8px;
+            border-radius: 999px;
+        }
+
+        .btn-glass-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 6px 14px -4px 14px;
+            background: linear-gradient(90deg, rgba(22, 22, 22, 0.35), rgba(222, 100, 67, 0.45));
+            filter: blur(14px);
+            border-radius: 999px;
+            z-index: 0;
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-glass-wrap:hover::before {
+            opacity: 1;
+        }
+
+        .btn-pill {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 6px 6px 22px;
+            background: linear-gradient(135deg, rgba(24, 24, 24, 0.84), rgba(45, 42, 40, 0.76));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .btn-pill:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, rgba(24, 24, 24, 0.92), rgba(52, 46, 44, 0.84));
+        }
+
+        .btn-pill:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(222, 100, 67, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px var(--coral-glow);
+            color: #FFFFFF;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.18s ease;
+        }
+
+        .btn-pill:hover .btn-arrow {
+            transform: translate(1.5px, -1.5px);
+        }
+
+        /* Terracotta Action / Follow-up Card */
+        .coral-card {
+            background: linear-gradient(145deg, #E26C4B, #D55B39);
+            color: #FFFFFF;
+            border-radius: 26px;
+            padding: 24px;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(222, 100, 67, 0.25);
+        }
+
+        .coral-card::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            top: -60px;
+            right: -50px;
+            pointer-events: none;
+        }
+
+        .coral-card .card-title {
+            color: #FFFFFF;
+            font-size: 19px;
+        }
+
+        .coral-card .card-sub {
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 18px;
+        }
+
+        .coral-card label {
+            color: rgba(255, 255, 255, 0.94);
+        }
+
+        .coral-card input {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .coral-card input::placeholder {
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+        .coral-card input:focus {
+            background: rgba(255, 255, 255, 0.26);
+            border-color: #FFFFFF;
+        }
+
+        .coral-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        /* Frosted White Glass Button on Coral Card */
+        .btn-white-glass {
+            flex: 1;
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            color: var(--ink);
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .btn-white-glass:hover {
+            transform: translateY(-1px);
+            background: #FFFFFF;
+        }
+
+        /* Light Frosted Glass Export Buttons */
+        .btn-export {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(22, 22, 22, 0.09);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(0, 0, 0, 0.04);
+            color: var(--ink);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-export:hover {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgba(22, 22, 22, 0.22);
+            transform: translateY(-1px);
+        }
+
+        /* Live Progress List */
+        .trace-list {
+            list-style: none;
+            font-size: 13px;
+        }
+
+        .trace-item {
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trace-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .trace-node {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ink);
+            flex-shrink: 0;
+        }
+
+        .dot-pulse {
+            background: var(--coral);
+            animation: pulse 1.1s infinite;
+        }
+
+        .dot-err {
+            background: var(--red-ink);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.6);
+                opacity: 0.35;
+            }
+        }
+
+        .trace-detail {
+            color: var(--muted);
+            font-size: 12px;
+            text-align: right;
+        }
+
+        /* Empty Hero State */
+        .hero-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 26px;
+            padding: 44px 40px;
+            box-shadow: 0 4px 24px rgba(22, 22, 22, 0.03);
+        }
+
+        .hero-card h1 {
+            font-size: clamp(34px, 4vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            margin-bottom: 16px;
+            color: var(--ink);
+        }
+
+        .hero-card h1 span {
+            color: var(--coral);
+        }
+
+        .hero-card>p {
+            font-size: 15.5px;
+            color: var(--muted);
+            max-width: 540px;
+            margin-bottom: 32px;
+        }
+
+        .bento-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 680px) {
+            .bento-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .bento-tile {
+            background: var(--bg);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .tile-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--coral);
+            margin-bottom: 14px;
+        }
+
+        .tile-dot.dark {
+            background: var(--ink);
+        }
+
+        .bento-tile h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: -0.015em;
+        }
+
+        .bento-tile p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Report Bento Layout */
+        .report-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 26px;
+            padding: 28px 30px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .report-title {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+        }
+
+        .report-title span {
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.01em;
+        }
+
+        .badge-high,
+        .badge-favourable {
+            background: var(--green-bg);
+            color: var(--green-ink);
+        }
+
+        .badge-medium,
+        .badge-competitive {
+            background: var(--amber-bg);
+            color: var(--amber-ink);
+        }
+
+        .badge-low,
+        .badge-hard {
+            background: var(--red-bg);
+            color: var(--red-ink);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .kpi-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .kpi-label {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .kpi-val {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+
+        .viz-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .viz-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .bar-row {
+            margin-bottom: 12px;
+        }
+
+        .bar-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .bar-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .bar-count {
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .bar-track {
+            height: 7px;
+            background: var(--bg);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--ink);
+            border-radius: 999px;
+        }
+
+        .bar-fill-coral {
+            background: var(--coral);
+        }
+
+        .insight-item {
+            padding: 16px 0;
+            border-top: 1px solid var(--bg);
+        }
+
+        .insight-item:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .insight-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .insight-title {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--ink);
+        }
+
+        .insight-body {
+            font-size: 14px;
+            color: var(--ink-soft);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .skill-tag {
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            background: var(--bg);
+            border-radius: 999px;
+            color: var(--ink);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">↗</div>
+            <span>TalentScout</span>
+        </div>
+        <div class="nav-pill">Hiring Market Intelligence</div>
+    </header>
+
+    <main class="layout">
+        <!-- Left Column -->
+        <aside>
+            <div class="card">
+                <h2 class="card-title">New Hiring Brief</h2>
+                <p class="card-sub">Enter a role and location, or try a quick example.</p>
+
+                <div class="preset-dock">
+                    <button type="button" class="preset-btn"
+                        onclick="fillPreset(this,'Data Analyst','Bangalore','','Remote','INR')">Data Analyst ·
+                        BLR</button>
+                    <button type="button" class="preset-btn"
+                        onclick="fillPreset(this,'Engineer','Texas','','','USD')">Engineer · Texas</button>
+                </div>
+
+                <form id="intakeForm" onsubmit="return handleStart(event);">
+                    <div class="field">
+                        <label>Role *</label>
+                        <input id="role" placeholder="e.g. Data Analyst, Product Designer" required />
+                    </div>
+                    <div class="field">
+                        <label>Location *</label>
+                        <input id="location" placeholder="e.g. Bangalore, Austin, Remote" required />
+                    </div>
+                    <div class="row-2">
+                        <div class="field">
+                            <label>Experience</label>
+                            <input id="seniority" placeholder="Optional" />
+                        </div>
+                        <div class="field">
+                            <label>Work Style</label>
+                            <select id="workMode">
+                                <option value="">Any</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="On-site">On-site</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Currency</label>
+                        <input id="currency" placeholder="Auto-detect (INR, USD)" />
+                    </div>
+                    <div class="btn-glass-wrap">
+                        <button type="submit" class="btn-pill" id="startBtn">
+                            <span>Build Market Brief</span>
+                            <span class="btn-arrow">↗</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Terracotta Interactive Follow-Up Card -->
+            <div id="hitlCard" class="coral-card hidden">
+                <h3 class="card-title" id="hitlTitle">Quick Follow-up</h3>
+                <p class="card-sub" id="hitlMessage"></p>
+                <div id="hitlBody"></div>
+                <div class="coral-actions">
+                    <button type="button" id="resumeBtn" class="btn-white-glass"
+                        onclick="handleResume()">Continue</button>
+                </div>
+            </div>
+
+            <!-- Matte Well for Live Progress -->
+            <div id="traceCard" class="well hidden">
+                <div
+                    style="font-size:13px; font-weight:700; color:var(--ink-soft); margin-bottom:10px; padding-left:4px;">
+                    Research Progress</div>
+                <ul class="trace-list" id="traceList"></ul>
+            </div>
+        </aside>
+
+        <!-- Right Bento Canvas -->
+        <section>
+            <div id="emptyState" class="hero-card">
+                <h1>Let's scout the <span>hiring market.</span></h1>
+                <p>Get live salary ranges, top requested skills, active employers, and a clear hiring outlook backed by
+                    real job postings.</p>
+                <div class="bento-3">
+                    <div class="bento-tile">
+                        <div class="tile-dot"></div>
+                        <h4>Smart follow-ups</h4>
+                        <p>Asks quick clarifying questions when a role or location is broad.</p>
+                    </div>
+                    <div class="bento-tile">
+                        <div class="tile-dot dark"></div>
+                        <h4>Live job data</h4>
+                        <p>Gathers and deduplicates active postings across title variants.</p>
+                    </div>
+                    <div class="bento-tile">
+                        <div class="tile-dot"></div>
+                        <h4>Ready to share</h4>
+                        <p>Confidence-scored insights with one-click JSON and Markdown export.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reportCard" class="hidden">
+                <div class="report-header">
+                    <div>
+                        <h1 class="report-title" id="repTitle"></h1>
+                        <div style="margin-top:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <span id="repOutlookBadge" class="badge"></span>
+                            <span id="repOutlookReason" style="font-size:13.5px; color:var(--muted);"></span>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="btn-export" onclick="exportJson()">JSON ↗</button>
+                        <button type="button" class="btn-export" onclick="exportMd()">Markdown ↗</button>
+                    </div>
+                </div>
+
+                <div class="kpi-grid" id="kpiGrid"></div>
+
+                <div class="card">
+                    <h3 class="card-title" style="margin-bottom:10px;">Executive Summary</h3>
+                    <p style="font-size:15px; color:var(--ink-soft); line-height:1.65;" id="repSummary"></p>
+                </div>
+
+                <div class="viz-grid">
+                    <div class="card" style="margin-bottom:0;">
+                        <h3 class="card-title" style="margin-bottom:14px;">Top Requested Skills</h3>
+                        <div id="skillsBars"></div>
+                    </div>
+                    <div class="card" style="margin-bottom:0;">
+                        <h3 class="card-title" style="margin-bottom:14px;">Top Hiring Employers</h3>
+                        <div id="employerBars"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title" style="margin-bottom:14px;">Key Market Insights</h3>
+                    <div id="repInsights"></div>
+                </div>
+
+                <div class="well">
+                    <div class="card" style="margin-bottom:0;">
+                        <h3 class="card-title" style="margin-bottom:12px;">Recommendations</h3>
+                        <p style="font-size:14.5px; margin-bottom:6px;"><strong>Suggested Title:</strong> <span
+                                id="recTitle"></span></p>
+                        <p style="font-size:14.5px; margin-bottom:10px;"><strong>Salary Band:</strong> <span
+                                id="recSalary"></span></p>
+                        <p style="font-size:12.5px; color:var(--muted);">Top skills to highlight in your job
+                            description:</p>
+                        <div class="skill-list" id="recSkills"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title" style="margin-bottom:10px;">Notes & Methodology</h3>
+                    <div id="repNotes" style="font-size:13.5px; color:var(--muted); line-height:1.75;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let currentThreadId = null;
+        let currentInterruptType = null;
+        let currentPlan = null;
+        let latestJson = null;
+        let latestMd = "";
+
+        const $ = (id) => document.getElementById(id);
+
+        const STEP_LABELS = {
+            intake: "Reviewing request",
+            clarify: "Clarifications saved",
+            plan_search: "Drafting search plan",
+            approve_plan: "Search plan approved",
+            fetch_postings: "Scanning live postings",
+            broaden_search: "Broadening search",
+            analyze_batch: "Analyzing job batch",
+            compute_metrics: "Calculating benchmarks",
+            generate_brief: "Writing market brief",
+        };
+
+        function fillPreset(btn, role, loc, sen, mode, curr) {
+            document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            $("role").value = role;
+            $("location").value = loc;
+            $("seniority").value = sen;
+            $("workMode").value = mode;
+            $("currency").value = curr;
+        }
+
+        function setWorkingIndicator(text) {
+            $("traceCard").classList.remove("hidden");
+            removeWorkingIndicator();
+            const li = document.createElement("li");
+            li.id = "workingRow";
+            li.className = "trace-item";
+            li.innerHTML = `<span class="trace-node"><span class="dot dot-pulse"></span>${text}</span><span class="trace-detail">working...</span>`;
+            $("traceList").appendChild(li);
+        }
+
+        function removeWorkingIndicator() {
+            const existing = $("workingRow");
+            if (existing) existing.remove();
+        }
+
+        function addTrace(node, detail, isErr = false) {
+            removeWorkingIndicator();
+            $("traceCard").classList.remove("hidden");
+            const label = STEP_LABELS[node] || node;
+            const li = document.createElement("li");
+            li.className = "trace-item";
+            li.innerHTML = `<span class="trace-node"><span class="dot ${isErr ? "dot-err" : ""}"></span>${label}</span><span class="trace-detail">${detail || "done"}</span>`;
+            $("traceList").appendChild(li);
+        }
+
+        async function consumeSSE(url, bodyObj, statusText) {
+            $("startBtn").disabled = true;
+            $("hitlCard").classList.add("hidden");
+            setWorkingIndicator(statusText);
+
+            try {
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(bodyObj),
+                });
+                if (!res.ok) {
+                    throw new Error(`Server returned ${res.status}`);
+                }
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = "";
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    buffer += decoder.decode(value, { stream: true });
+                    const parts = buffer.split("\n\n");
+                    buffer = parts.pop();
+
+                    for (const part of parts) {
+                        const lines = part.split("\n");
+                        let eventName = "message";
+                        let dataStr = "";
+                        for (const line of lines) {
+                            if (line.startsWith("event:")) eventName = line.slice(6).trim();
+                            if (line.startsWith("data:")) dataStr += line.slice(5).trim();
+                        }
+                        if (!dataStr) continue;
+                        const data = JSON.parse(dataStr);
+
+                        if (eventName === "meta") {
+                            currentThreadId = data.thread_id;
+                        } else if (eventName === "node") {
+                            addTrace(data.node, data.detail);
+                            setWorkingIndicator("Working on next step");
+                        } else if (eventName === "interrupt") {
+                            removeWorkingIndicator();
+                            showInterrupt(data.payload);
+                        } else if (eventName === "complete") {
+                            removeWorkingIndicator();
+                            renderBrief(data.brief_json, data.brief_markdown, data.metrics);
+                        } else if (eventName === "error") {
+                            addTrace("Something went wrong", data.message, true);
+                        }
+                    }
+                }
+            } catch (err) {
+                addTrace("Connection error", err.message, true);
+            } finally {
+                removeWorkingIndicator();
+                $("startBtn").disabled = false;
+            }
+        }
+
+        function handleStart(e) {
+            if (e) e.preventDefault();
+            const role = $("role").value.trim();
+            const location = $("location").value.trim();
+            if (!role || !location) return false;
+
+            $("traceList").innerHTML = "";
+            $("reportCard").classList.add("hidden");
+            $("emptyState").classList.remove("hidden");
+
+            consumeSSE(
+                "/api/scout/start",
+                {
+                    role,
+                    location,
+                    seniority: $("seniority").value.trim() || null,
+                    work_mode: $("workMode").value || null,
+                    currency: $("currency").value.trim() || null,
+                },
+                "Reviewing request"
+            );
+            return false;
+        }
+
+        function showInterrupt(payload) {
+            currentInterruptType = payload.type;
+            $("hitlCard").classList.remove("hidden");
+            $("hitlMessage").textContent = payload.message;
+            const body = $("hitlBody");
+            body.innerHTML = "";
+
+            if (payload.type === "clarification") {
+                $("hitlTitle").textContent = "Clarify Your Request";
+                payload.questions.forEach((q, idx) => {
+                    body.innerHTML += `<div class="field"><label>${q}</label><input class="clarify-input" data-idx="${idx}" placeholder="Type your answer..." required /></div>`;
+                });
+            } else if (payload.type === "plan_approval") {
+                $("hitlTitle").textContent = "Review Search Plan";
+                currentPlan = payload.search_plan;
+                body.innerHTML = `
+          <div class="field"><label>Target Role</label><input id="planRole" value="${currentPlan.normalized_role}" /></div>
+          <div class="field"><label>Title Variants</label><input id="planVariants" value="${currentPlan.title_variants.join(", ")}" /></div>
+          <div class="row-2">
+            <div class="field"><label>Location</label><input id="planLoc" value="${currentPlan.location}" /></div>
+            <div class="field"><label>Currency</label><input id="planCurr" value="${currentPlan.currency}" /></div>
+          </div>`;
+            }
+        }
+
+        function handleResume() {
+            let resumePayload = null;
+            if (currentInterruptType === "clarification") {
+                resumePayload = Array.from(document.querySelectorAll(".clarify-input")).map((el) => el.value.trim());
+            } else if (currentInterruptType === "plan_approval") {
+                resumePayload = {
+                    approved: true,
+                    search_plan: {
+                        ...currentPlan,
+                        normalized_role: $("planRole").value.trim(),
+                        title_variants: $("planVariants").value.split(",").map((s) => s.trim()).filter(Boolean),
+                        location: $("planLoc").value.trim(),
+                        currency: $("planCurr").value.trim().toUpperCase(),
+                    },
+                };
+            }
+            consumeSSE(
+                "/api/scout/resume",
+                { thread_id: currentThreadId, resume_payload: resumePayload },
+                "Continuing research"
+            );
+        }
+
+        function renderBars(containerId, items, suffix = "", useCoral = false) {
+            const el = $(containerId);
+            if (!items || !items.length) {
+                el.innerHTML = `<p style="font-size:13px; color:var(--muted);">Not enough data in current postings.</p>`;
+                return;
+            }
+            const maxVal = items[0][1] || 1;
+            el.innerHTML = items.slice(0, 6).map(([name, count]) => {
+                const pct = Math.max(8, Math.round((count / maxVal) * 100));
+                return `
+          <div class="bar-row">
+            <div class="bar-meta"><span>${name}</span><span class="bar-count">${count}${suffix}</span></div>
+            <div class="bar-track"><div class="bar-fill ${useCoral ? "bar-fill-coral" : ""}" style="width:${pct}%"></div></div>
+          </div>`;
+            }).join("");
+        }
+
+        function renderBrief(brief, md, metrics) {
+            latestJson = brief;
+            latestMd = md;
+            $("emptyState").classList.add("hidden");
+            $("reportCard").classList.remove("hidden");
+
+            $("repTitle").innerHTML = `${brief.role} <span>— ${brief.location}</span>`;
+            const badge = $("repOutlookBadge");
+            badge.textContent = brief.hiring_outlook;
+            badge.className = "badge " + (
+                brief.hiring_outlook === "Favourable" ? "badge-favourable" :
+                    brief.hiring_outlook === "Competitive" ? "badge-competitive" : "badge-hard"
+            );
+            $("repOutlookReason").textContent = brief.hiring_outlook_reason;
+
+            const comp = (metrics && metrics.compensation) || {};
+            const medianStr = comp.median ? `${comp.median.toLocaleString()} ${comp.currency}` : "N/A";
+            const topEmp = (metrics && metrics.top_employers && metrics.top_employers[0]) ? metrics.top_employers[0][0] : "Distributed";
+
+            $("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Postings analyzed</div><div class="kpi-val">${brief.run_notes.postings_analyzed}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Median annual pay</div><div class="kpi-val" style="font-size:20px;">${medianStr}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pay disclosed</div><div class="kpi-val">${comp.disclosed_pct ?? 0}%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Top employer</div><div class="kpi-val" style="font-size:18px;">${topEmp}</div></div>`;
+
+            $("repSummary").textContent = brief.summary;
+            renderBars("skillsBars", metrics.top_skills, " jobs", true);
+            renderBars("employerBars", metrics.top_employers, " open", false);
+
+            $("repInsights").innerHTML = brief.insights.map((ins) => {
+                const cls = ins.confidence === "High" ? "badge-high" : ins.confidence === "Medium" ? "badge-medium" : "badge-low";
+                return `
+          <div class="insight-item">
+            <div class="insight-top">
+              <span class="insight-title">${ins.title}</span>
+              <span class="badge ${cls}">${ins.confidence} · n=${ins.evidence_count}</span>
+            </div>
+            <p class="insight-body">${ins.detail}</p>
+          </div>`;
+            }).join("");
+
+            $("recTitle").textContent = brief.recommendations.suggested_title;
+            $("recSalary").textContent = brief.recommendations.salary_band;
+            $("recSkills").innerHTML = brief.recommendations.top_skills_to_lead_with.map((s) => `<span class="skill-tag">${s}</span>`).join("");
+
+            const notes = brief.run_notes;
+            let notesHtml = `<p>• Postings analyzed: <strong>${notes.postings_analyzed}</strong> (Retries used: ${notes.retries_used})</p>`;
+            if (notes.questions_asked && notes.questions_asked.length) {
+                notesHtml += `<p>• Clarifications: ${notes.questions_asked.map((q, i) => `<em>${q}</em> → ${notes.answers_given[i] || ""}`).join(" | ")}</p>`;
+            }
+            (notes.assumptions || []).forEach((a) => { notesHtml += `<p>• ${a}</p>`; });
+            $("repNotes").innerHTML = notesHtml;
+        }
+
+        function downloadFile(filename, content, type) {
+            const blob = new Blob([content], { type });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            a.click();
+        }
+        function exportJson() {
+            if (latestJson) downloadFile("market_brief.json", JSON.stringify(latestJson, null, 2), "application/json");
+        }
+        function exportMd() {
+            if (latestMd) downloadFile("market_brief.md", latestMd, "text/markdown");
+        }
+    </script>
+</body>
+
+</html>
